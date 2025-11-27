@@ -1,0 +1,42 @@
+queue = []
+front = -1
+rear = -1
+
+def is_empty():
+    return front == -1 and rear == -1
+
+def enqueue(item):
+    global front, rear, queue
+    if is_empty():
+        front = rear = 0
+    else:
+        rear += 1
+    queue.append(item)
+
+def dequeue():
+    global front, rear, queue
+    if is_empty():
+        return -1
+
+    removed_item = queue[front]
+
+    # If there was only one element
+    if front == rear:
+        front = rear = -1
+        queue.clear()
+    else:
+        front += 1
+
+    return removed_item
+
+
+# Enqueue items
+n = int(input())
+arr = list(map(int, input().split()))[:n]
+
+for i in range(n):
+    enqueue(arr[i])
+
+# Dequeue items
+while not is_empty():
+    print(dequeue())
